@@ -51,7 +51,7 @@ Feedback channels: the in-game "Send feedback" button (from 1.0.7; needs a worki
   - Arrows on the dimmed side faces readable in the Wood, Sunset and Crystal themes; no faint far-side arrows through the Crystal cube (1.0.13)
   - Hint: the hinted arrow stays bright green and is always on a face you can see; the cube turns to it if needed (1.0.14)
   - Ad debug text off for players; the build proves the Ad Quality SDK is absent
-- Still blocked before upload: the feedback address (button points to support@yebeegames.com, which has no inbox; CEO creating a Gmail, ac-feedback-addr), then Arjun merges arjun/feedback-gmail-2 and rebuilds, Lena re-checks the feedback button (5 min), Theo uploads to alpha.
+- 28 Nov (Arjun): CEO confirmed yebeegames@gmail.com. Merged arjun/feedback-gmail-2 into develop (Send feedback button, Player Profile and privacy_policy.html now use it; no support@yebeegames.com left). Still 1.0.15 (16), never uploaded. New build run: see below. Next: Lena re-checks the feedback button (5 min), then Arjun uploads to alpha (tester link still paused by the CEO).
 - These are QA-driven fixes, not tester feedback yet. For the reapplication, at least one update should answer real tester feedback, so the tester link matters more than the next build.
 
 ## Production application draft
