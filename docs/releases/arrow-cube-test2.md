@@ -19,6 +19,7 @@ Google refused production access on 23 Nov 2026: testers were not engaged and/or
 | 26 Nov | 1.0.6 (7), status completed (Drop 2048 production still 1.1.0 (12)) | 45801039398 |
 | 27 Nov | 1.0.6 (7), status completed (Drop 2048 production still 1.1.0 (12)) | 45981820031 |
 | 28 Nov | 1.0.6 (7), status completed (Drop 2048 production still 1.1.0 (12)) | 46135011081 |
+| 29 Nov | 1.0.15 (16), status completed (Drop 2048 production still 1.1.0 (12)) | 46302832434 |
 
 ## Testers
 | Date | Opted-in testers | Source |
@@ -40,6 +41,7 @@ Feedback channels: the in-game "Send feedback" button (from 1.0.7; needs a worki
 | Version | Date on alpha | What changed | Feedback it answers |
 |---|---|---|---|
 | 1.0.6 (7) | 23 Nov | Treasure chests, colour themes, own icon, level map with stars, daily puzzle with streaks | Baseline for the second test |
+| 1.0.15 (16) | 29 Nov | Send feedback (yebeegames@gmail.com), Classic 2D, tip cards, clearer arrows, brighter hint, eraser and win fixes, Play age signal. Build run 46183158242, upload run 46302588129 | QA fixes; no tester feedback yet (tester link still paused by the CEO) |
 
 ## Queued updates
 - 1.0.15 (16), build run https://github.com/ebyb65/arrow-cube-3d/actions/runs/46061511396 (develop 766f5c5, 27 Nov, green; Lena checked 28 Nov: startup and ads unchanged). Replaces the queued 1.0.7 to 1.0.14 builds. New in 1.0.15: asks Google Play for the player's age range on launch (Play Age Signals, required for California from 1 Jan 2027); under 18 gets child-directed, non-personalized ads. On top of 1.0.6 it also adds (from 1.0.7 to 1.0.14):
@@ -52,6 +54,7 @@ Feedback channels: the in-game "Send feedback" button (from 1.0.7; needs a worki
   - Hint: the hinted arrow stays bright green and is always on a face you can see; the cube turns to it if needed (1.0.14)
   - Ad debug text off for players; the build proves the Ad Quality SDK is absent
 - 28 Nov (Arjun): CEO confirmed yebeegames@gmail.com. Merged arjun/feedback-gmail-2 into develop (Send feedback button, Player Profile and privacy_policy.html now use it; no support@yebeegames.com left). Still 1.0.15 (16), never uploaded. New build run: see below. Next: Lena re-checks the feedback button (5 min), then Arjun uploads to alpha (tester link still paused by the CEO).
+- 29 Nov (Arjun): Lena's Send-feedback re-check passed; 1.0.15 (16) uploaded to alpha (upload run 46302588129, confirmed by Play check 46302832434). No more tester builds until the CEO shares the tester link.
 - These are QA-driven fixes, not tester feedback yet. For the reapplication, at least one update should answer real tester feedback, so the tester link matters more than the next build.
 
 ## Production application draft
