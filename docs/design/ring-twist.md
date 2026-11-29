@@ -62,4 +62,4 @@ Same as our other games: interstitial only **between** levels (after some wins, 
 ## Prototype
 - Code: `prototypes/ring-twist/` (`game.html` + `levels.json` → `python3 -I build.py` → `index.html`, one self-contained page, no ads, no network calls).
 - QA: `qa/ring_twist_proto.py` plays all 15 levels to the win card with real drags at 360x740 and 412x915, checks par = solver, tap, undo, locked ring, no JS errors, no overflow (46/46 on 29 Nov).
-- Shared with the CEO as a private Claude artifact; decision: Approve / Not now / Reply.
+- Shared with the CEO as a private Claude artifact (29 Nov): https://claude.ai/artifact/NEj4UVFudXPqgzGV8DPgVA. Decision: Approve / Not now / Reply.
