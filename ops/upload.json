@@ -1,8 +1,8 @@
 {
   "package": "com.yebeegames.arrowcube3d",
   "track": "alpha",
-  "build_run_id": "45055235237",
+  "build_run_id": "46183158242",
   "artifact": "ArrowCube3D-Release-AAB",
-  "name": "1.0.6 (7)",
-  "notes": "New: treasure chests every 10 levels, colour themes, the game's own icon, a level map with stars, and a daily puzzle with streaks. Tell us what you think: what was fun, what was confusing, and anything that went wrong."
+  "name": "1.0.15 (16)",
+  "notes": "New: Send feedback button, Classic 2D mode, tip cards, clearer arrows in all themes, a brighter hint, and eraser and win fixes. Tell us what you think with Send feedback: what was fun, what was confusing, and anything that went wrong."
 }
