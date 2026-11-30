@@ -1,6 +1,6 @@
 # Terms of Service (DRAFT, not published)
 
-Prepared by Theo, 27 Nov 2026, for the Play trader declaration (each app needs a Terms of Service link). This is a plain starting draft, not legal advice. The CEO reviews it; it goes online only after his approval, at the same place as the privacy policies. Fill in the [brackets] first.
+Prepared by Theo, 27 Nov 2026, for the Play trader declaration (each app needs a Terms of Service link). This is a plain starting draft, not legal advice. The CEO reviews it; it goes online only after his approval, at the same place as the privacy policies. Fill in the [brackets] first. Maya, 30 Nov: studio email filled in (yebeegames@gmail.com); still open: trader name and address (CEO's choice, public worldwide from 1 Mar 2027), privacy policy links, governing-law country.
 
 ---
 
@@ -11,7 +11,7 @@ Last updated: [date]
 These terms apply to the games published by Yebee Games on Google Play, currently **Arrow Cube 3D** and **Drop 2048: Number Block Merge** (the "Games"). By downloading or playing a Game you agree to them. If you don't agree, please don't use the Games.
 
 ## 1. Who we are
-Yebee Games, [trader name exactly as declared in Play Console], [address as declared in Play Console]. Contact: [studio email].
+Yebee Games, [trader name exactly as declared in Play Console], [address as declared in Play Console]. Contact: yebeegames@gmail.com.
 
 ## 2. Using the Games
 - The Games are free to download and play. We give you a personal, non-exclusive, non-transferable right to play them on your own devices for your own entertainment.
@@ -43,4 +43,4 @@ We may update these terms. The date at the top shows the latest version. If a ch
 [Country whose law applies, to match the developer account's registered country.] This does not take away mandatory consumer protections of the country where you live.
 
 ## 11. Contact
-[studio email]
+yebeegames@gmail.com
