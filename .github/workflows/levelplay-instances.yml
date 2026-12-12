@@ -1,0 +1,15 @@
+name: LevelPlay instances (list or create)
+on:
+  push:
+    branches: [ ops/levelplay-instances ]
+    paths: [ ops/instances.json ]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: LevelPlay instances
+        env:
+          LEVELPLAY_SECRET_KEY: ${{ secrets.LEVELPLAY_SECRET_KEY }}
+          LEVELPLAY_REFRESH_TOKEN: ${{ secrets.LEVELPLAY_REFRESH_TOKEN }}
+        run: python3 scripts/levelplay_instances.py
