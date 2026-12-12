@@ -1,1 +1,9 @@
-{ "mode": "list" }
+{
+  "mode": "create",
+  "appKey": "29c1bafdd",
+  "create": [
+    {"instanceName": "Unity_Rewarded", "networkName": "unityAds", "adFormat": "rewarded", "isBidder": true, "appConfig1": "800403098", "instanceConfig1": "Rewarded_Android", "isLive": true},
+    {"instanceName": "Unity_Interstitial", "networkName": "unityAds", "adFormat": "interstitial", "isBidder": true, "appConfig1": "800403098", "instanceConfig1": "Interstitial_Android", "isLive": true},
+    {"instanceName": "Unity_Banner", "networkName": "unityAds", "adFormat": "banner", "isBidder": true, "appConfig1": "800403098", "instanceConfig1": "Banner_Android", "isLive": true}
+  ]
+}
