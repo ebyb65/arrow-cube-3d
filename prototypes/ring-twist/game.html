@@ -79,7 +79,8 @@ const TIPS = {
   three:'Three rings now. A line needs the same colour in every ring.',
   lock: 'The grey ring with a lock can\'t turn. Line the others up with it.',
   link: 'Gold rings are linked: turn one and the other gold ring turns too.',
-  four: 'Four rings. Clear every tile to win.'
+  four: 'Four rings. Clear every tile to win.',
+  limit: 'Challenge levels: only a few twists. Plan so one twist clears more than one line.'
 };
 const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v==null? d : JSON.parse(v);}catch(e){return d;} },
                 set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
@@ -113,10 +114,10 @@ function load(n){
   hud(); layout();
 }
 function hud(){
-  document.getElementById('twists').textContent = `Twists ${twists} · Par ${L.par}`;
+  document.getElementById('twists').textContent = L.limit ? `Twists left ${Math.max(0, L.limit - twists)} · Par ${L.par}` : `Twists ${twists} · Par ${L.par}`;
   document.getElementById('bUndo').disabled = !undo.length;
 }
-function doTwist(r, k){ // r = ring touched, k = steps clockwise (any int)
+function doTwist(r, k){ if (L.limit && twists >= L.limit && left()) { toast('Out of twists: Undo or Try again'); return; } // r = ring touched, k = steps clockwise (any int)
   const u = unitOf(r); if (!u) return false;
   k = ((k % L.S) + L.S) % L.S; if (!k) return false;
   undo.push({ rings: rings.map(x => x.slice()), offs: offs.slice(), twists });
@@ -133,12 +134,23 @@ function doTwist(r, k){ // r = ring touched, k = steps clockwise (any int)
   }
   hud();
   if (!left()) setTimeout(win, 520);
+  else if (L.limit && twists >= L.limit) setTimeout(outOfTwists, 520);
   return true;
 }
-function win(){
+function outOfTwists(){
+  if (!left() || !(L.limit && twists >= L.limit)) return;
+  document.getElementById('winTitle').textContent = 'Out of twists';
+  document.getElementById('winStars').innerHTML = '';
+  document.getElementById('winText').textContent = `This one needs a smarter order: one twist can clear more than one line. Try again (free), or Undo.`;
+  document.getElementById('bNext').textContent = 'Undo';
+  outMode = true; document.getElementById('bReplay').textContent = '↻ Try again';
+  document.getElementById('win').classList.remove('hidden');
+}
+let outMode = false;
+function win(){ outMode = false; document.getElementById('bReplay').textContent = '↻ Replay';
   const stars = twists <= L.par ? 3 : twists <= L.par + 2 ? 2 : 1;
   if ((best[cur] || 0) < stars) { best[cur] = stars; store.set('rt_best', best); }
-  document.getElementById('winTitle').textContent = cur === LEVELS.length ? 'All 15 cleared!' : 'Cleared!';
+  document.getElementById('winTitle').textContent = cur === LEVELS.length ? `All ${LEVELS.length} cleared!` : (cur === 15 ? 'Warm-up done! Challenge levels next' : 'Cleared!');
   document.getElementById('winStars').innerHTML = [1,2,3].map(i => `<span class="${i<=stars?'':'off'}">★</span>`).join('');
   document.getElementById('winText').textContent = stars === 3 ? `${twists} twists: perfect (par ${L.par}).` : `${twists} twists. Par is ${L.par}: try fewer for 3 stars.`;
   document.getElementById('bNext').textContent = cur === LEVELS.length ? 'Levels' : 'Next ›';
@@ -274,8 +286,8 @@ cv.addEventListener('pointercancel', () => { drag = null; });
 
 document.getElementById('bUndo').onclick = () => { const u = undo.pop(); if (!u) return; rings = u.rings; offs = u.offs; twists = u.twists; anim = []; hud(); };
 document.getElementById('bRestart').onclick = () => load(cur);
-document.getElementById('bReplay').onclick = () => { document.getElementById('win').classList.add('hidden'); load(cur); };
-document.getElementById('bNext').onclick = () => { document.getElementById('win').classList.add('hidden'); if (cur < LEVELS.length) load(cur + 1); else openLevels(); };
+document.getElementById('bReplay').onclick = () => { outMode = false; document.getElementById('win').classList.add('hidden'); load(cur); };
+document.getElementById('bNext').onclick = () => { document.getElementById('win').classList.add('hidden'); if (outMode) { outMode = false; document.getElementById('bUndo').click(); return; } if (cur < LEVELS.length) load(cur + 1); else openLevels(); };
 function openLevels(){
   const g = document.getElementById('grid'); g.innerHTML = '';
   LEVELS.forEach((_, i) => { const n = i + 1, b = document.createElement('button'); const s = best[n] || 0;

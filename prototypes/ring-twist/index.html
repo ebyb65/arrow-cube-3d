@@ -70,7 +70,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 </div></div>
 
 <script>
-const LEVELS = [{"n":1,"S":4,"rings":[[-1,-1,0,-1],[0,-1,-1,-1]],"locked":[],"links":[],"par":1,"tip":"tut"},{"n":2,"S":4,"rings":[[0,-1,-1,1],[1,-1,0,-1]],"locked":[],"links":[],"par":2,"tip":""},{"n":3,"S":6,"rings":[[-1,-1,2,-1,0,1],[-1,1,0,2,-1,-1]],"locked":[],"links":[],"par":3,"tip":""},{"n":4,"S":6,"rings":[[-1,0,-1,-1,-1,1],[-1,-1,-1,-1,0,1],[-1,0,-1,-1,1,-1]],"locked":[],"links":[],"par":3,"tip":"three"},{"n":5,"S":6,"rings":[[-1,2,-1,0,1,-1],[1,0,2,-1,-1,-1],[-1,1,0,-1,-1,2]],"locked":[],"links":[],"par":5,"tip":""},{"n":6,"S":8,"rings":[[-1,-1,0,-1,-1,-1,2,1],[-1,-1,-1,2,-1,-1,1,0],[-1,-1,0,1,2,-1,-1,-1]],"locked":[],"links":[],"par":4,"tip":""},{"n":7,"S":6,"rings":[[-1,-1,2,-1,0,1],[0,2,-1,-1,1,-1],[-1,2,-1,0,1,-1]],"locked":[1],"links":[],"par":3,"tip":"lock"},{"n":8,"S":8,"rings":[[1,3,0,-1,-1,-1,-1,2],[1,0,-1,-1,3,-1,2,-1],[3,-1,2,1,-1,-1,0,-1]],"locked":[0],"links":[],"par":5,"tip":""},{"n":9,"S":6,"rings":[[-1,-1,-1,2,1,0],[-1,1,-1,0,-1,2],[-1,-1,-1,2,1,0]],"locked":[],"links":[[0,2]],"par":3,"tip":"link"},{"n":10,"S":8,"rings":[[0,-1,-1,1,-1,2,-1,3],[-1,3,-1,-1,-1,0,2,1],[-1,3,-1,-1,-1,0,2,1]],"locked":[],"links":[[1,2]],"par":4,"tip":""},{"n":11,"S":6,"rings":[[-1,0,-1,1,-1,2],[1,-1,0,-1,-1,2],[-1,2,1,0,-1,-1],[-1,1,0,-1,-1,2]],"locked":[],"links":[],"par":5,"tip":"four"},{"n":12,"S":8,"rings":[[1,2,0,-1,-1,-1,-1,3],[-1,-1,0,-1,-1,1,2,3],[0,-1,-1,1,3,-1,2,-1],[0,-1,3,-1,2,-1,-1,1]],"locked":[],"links":[],"par":7,"tip":""},{"n":13,"S":8,"rings":[[-1,0,-1,-1,-1,2,3,1],[-1,0,-1,-1,-1,2,3,1],[3,-1,1,0,2,-1,-1,-1],[0,-1,-1,-1,-1,2,3,1]],"locked":[2],"links":[[0,1]],"par":6,"tip":""},{"n":14,"S":8,"rings":[[3,-1,-1,0,-1,2,3,1],[0,3,-1,-1,3,-1,1,2],[1,-1,0,3,3,-1,-1,2],[0,3,-1,-1,3,-1,1,2]],"locked":[],"links":[[1,3]],"par":6,"tip":""},{"n":15,"S":8,"rings":[[-1,3,1,2,-1,-1,0,4],[-1,4,-1,0,-1,1,2,3],[3,1,-1,0,2,-1,4,-1],[3,1,-1,0,2,-1,4,-1]],"locked":[0],"links":[[2,3]],"par":7,"tip":""}];
+const LEVELS = [{"n":1,"S":4,"rings":[[-1,-1,0,-1],[0,-1,-1,-1]],"locked":[],"links":[],"par":1,"tip":"tut"},{"n":2,"S":4,"rings":[[0,-1,-1,1],[1,-1,0,-1]],"locked":[],"links":[],"par":2,"tip":""},{"n":3,"S":6,"rings":[[-1,-1,2,-1,0,1],[-1,1,0,2,-1,-1]],"locked":[],"links":[],"par":3,"tip":""},{"n":4,"S":6,"rings":[[-1,0,-1,-1,-1,1],[-1,-1,-1,-1,0,1],[-1,0,-1,-1,1,-1]],"locked":[],"links":[],"par":3,"tip":"three"},{"n":5,"S":6,"rings":[[-1,2,-1,0,1,-1],[1,0,2,-1,-1,-1],[-1,1,0,-1,-1,2]],"locked":[],"links":[],"par":5,"tip":""},{"n":6,"S":8,"rings":[[-1,-1,0,-1,-1,-1,2,1],[-1,-1,-1,2,-1,-1,1,0],[-1,-1,0,1,2,-1,-1,-1]],"locked":[],"links":[],"par":4,"tip":""},{"n":7,"S":6,"rings":[[-1,-1,2,-1,0,1],[0,2,-1,-1,1,-1],[-1,2,-1,0,1,-1]],"locked":[1],"links":[],"par":3,"tip":"lock"},{"n":8,"S":8,"rings":[[1,3,0,-1,-1,-1,-1,2],[1,0,-1,-1,3,-1,2,-1],[3,-1,2,1,-1,-1,0,-1]],"locked":[0],"links":[],"par":5,"tip":""},{"n":9,"S":6,"rings":[[-1,-1,-1,2,1,0],[-1,1,-1,0,-1,2],[-1,-1,-1,2,1,0]],"locked":[],"links":[[0,2]],"par":3,"tip":"link"},{"n":10,"S":8,"rings":[[0,-1,-1,1,-1,2,-1,3],[-1,3,-1,-1,-1,0,2,1],[-1,3,-1,-1,-1,0,2,1]],"locked":[],"links":[[1,2]],"par":4,"tip":""},{"n":11,"S":6,"rings":[[-1,0,-1,1,-1,2],[1,-1,0,-1,-1,2],[-1,2,1,0,-1,-1],[-1,1,0,-1,-1,2]],"locked":[],"links":[],"par":5,"tip":"four"},{"n":12,"S":8,"rings":[[1,2,0,-1,-1,-1,-1,3],[-1,-1,0,-1,-1,1,2,3],[0,-1,-1,1,3,-1,2,-1],[0,-1,3,-1,2,-1,-1,1]],"locked":[],"links":[],"par":7,"tip":""},{"n":13,"S":8,"rings":[[-1,0,-1,-1,-1,2,3,1],[-1,0,-1,-1,-1,2,3,1],[3,-1,1,0,2,-1,-1,-1],[0,-1,-1,-1,-1,2,3,1]],"locked":[2],"links":[[0,1]],"par":6,"tip":""},{"n":14,"S":8,"rings":[[3,-1,-1,0,-1,2,3,1],[0,3,-1,-1,3,-1,1,2],[1,-1,0,3,3,-1,-1,2],[0,3,-1,-1,3,-1,1,2]],"locked":[],"links":[[1,3]],"par":6,"tip":""},{"n":15,"S":8,"rings":[[-1,3,1,2,-1,-1,0,4],[-1,4,-1,0,-1,1,2,3],[3,1,-1,0,2,-1,4,-1],[3,1,-1,0,2,-1,4,-1]],"locked":[0],"links":[[2,3]],"par":7,"tip":""},{"n":16,"S":8,"rings":[[-1,0,1,4,-1,3,2,-1],[4,3,0,-1,-1,2,-1,1],[4,3,-1,0,-1,2,1,-1]],"locked":[],"links":[],"par":6,"tip":"limit","limit":7},{"n":17,"S":8,"rings":[[2,4,3,0,-1,-1,-1,1],[-1,-1,4,-1,2,1,0,3],[2,4,3,0,-1,-1,-1,1],[-1,-1,2,1,4,-1,0,3]],"locked":[],"links":[[0,2]],"par":6,"tip":"","limit":7},{"n":18,"S":8,"rings":[[0,1,3,-1,5,-1,4,2],[2,4,0,-1,5,-1,1,3],[5,4,-1,3,2,-1,1,0]],"locked":[],"links":[],"par":7,"tip":"","limit":8},{"n":19,"S":8,"rings":[[5,2,4,-1,1,2,0,3],[3,2,2,1,5,-1,0,4],[0,4,2,-1,1,5,2,3]],"locked":[],"links":[],"par":7,"tip":"","limit":8},{"n":20,"S":8,"rings":[[0,2,-1,1,3,4,6,5],[3,4,1,2,5,6,-1,0],[3,1,2,0,4,6,5,-1]],"locked":[],"links":[],"par":7,"tip":"","limit":8},{"n":21,"S":6,"rings":[[3,-1,0,2,-1,1],[-1,1,0,2,3,-1],[0,-1,1,-1,2,3],[2,-1,3,-1,0,1]],"locked":[],"links":[],"par":7,"tip":"","limit":8},{"n":22,"S":8,"rings":[[-1,0,4,3,-1,-1,2,1],[-1,0,4,3,-1,-1,2,1],[0,3,4,-1,1,-1,-1,2],[-1,2,-1,0,4,-1,1,3]],"locked":[3],"links":[[0,1]],"par":7,"tip":"","limit":8},{"n":23,"S":8,"rings":[[3,-1,0,2,1,4,-1,5],[5,2,1,-1,-1,4,3,0],[5,2,1,-1,-1,4,3,0],[3,1,0,-1,-1,2,5,4]],"locked":[0],"links":[[1,2]],"par":7,"tip":"","limit":8},{"n":24,"S":8,"rings":[[1,6,4,3,2,5,0,-1],[1,-1,6,4,0,2,3,5],[4,3,5,0,-1,6,1,2],[1,6,4,3,2,5,0,-1]],"locked":[2],"links":[[0,3]],"par":9,"tip":"","limit":10},{"n":25,"S":8,"rings":[[-1,4,2,0,1,3,5,-1],[-1,0,5,3,4,-1,1,2],[5,0,2,-1,4,-1,3,1],[3,0,1,-1,4,2,-1,5]],"locked":[],"links":[],"par":10,"tip":"","limit":11},{"n":26,"S":8,"rings":[[4,-1,2,0,1,-1,-1,3],[3,1,0,2,-1,-1,4,-1],[4,0,3,1,-1,-1,2,-1],[4,-1,-1,-1,2,1,0,3]],"locked":[1],"links":[],"par":11,"tip":"","limit":12},{"n":27,"S":8,"rings":[[3,1,2,0,-1,4,5,0],[2,-1,5,3,0,0,4,1],[-1,0,1,4,5,0,3,2],[5,0,-1,0,4,3,1,2]],"locked":[],"links":[],"par":11,"tip":"","limit":12},{"n":28,"S":8,"rings":[[3,6,2,0,1,4,5,0],[5,0,1,4,0,2,3,6],[0,1,3,0,4,6,5,2],[5,1,4,0,3,6,2,0]],"locked":[],"links":[],"par":11,"tip":"","limit":12},{"n":29,"S":8,"rings":[[4,-1,5,2,0,1,3,6],[0,-1,6,5,1,4,2,3],[0,6,2,3,4,5,-1,1],[1,5,6,3,-1,2,0,4]],"locked":[],"links":[],"par":13,"tip":"","limit":14},{"n":30,"S":8,"rings":[[1,2,7,0,4,3,6,5],[3,0,1,2,6,7,5,4],[1,2,6,0,5,4,7,3],[2,6,1,5,3,4,7,0]],"locked":[],"links":[],"par":13,"tip":"","limit":14}];
 // tile colours + a shape on each, so colour-blind players can still match lines
 const COLS = ['#e8514a','#3b7ddd','#f2b705','#2fae66','#9b59d0'];
 const SHAPES = ['circle','square','triangle','diamond','star'];
@@ -79,7 +79,8 @@ const TIPS = {
   three:'Three rings now. A line needs the same colour in every ring.',
   lock: 'The grey ring with a lock can\'t turn. Line the others up with it.',
   link: 'Gold rings are linked: turn one and the other gold ring turns too.',
-  four: 'Four rings. Clear every tile to win.'
+  four: 'Four rings. Clear every tile to win.',
+  limit: 'Challenge levels: only a few twists. Plan so one twist clears more than one line.'
 };
 const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v==null? d : JSON.parse(v);}catch(e){return d;} },
                 set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
@@ -113,10 +114,10 @@ function load(n){
   hud(); layout();
 }
 function hud(){
-  document.getElementById('twists').textContent = `Twists ${twists} · Par ${L.par}`;
+  document.getElementById('twists').textContent = L.limit ? `Twists left ${Math.max(0, L.limit - twists)} · Par ${L.par}` : `Twists ${twists} · Par ${L.par}`;
   document.getElementById('bUndo').disabled = !undo.length;
 }
-function doTwist(r, k){ // r = ring touched, k = steps clockwise (any int)
+function doTwist(r, k){ if (L.limit && twists >= L.limit && left()) { toast('Out of twists: Undo or Try again'); return; } // r = ring touched, k = steps clockwise (any int)
   const u = unitOf(r); if (!u) return false;
   k = ((k % L.S) + L.S) % L.S; if (!k) return false;
   undo.push({ rings: rings.map(x => x.slice()), offs: offs.slice(), twists });
@@ -133,12 +134,23 @@ function doTwist(r, k){ // r = ring touched, k = steps clockwise (any int)
   }
   hud();
   if (!left()) setTimeout(win, 520);
+  else if (L.limit && twists >= L.limit) setTimeout(outOfTwists, 520);
   return true;
 }
-function win(){
+function outOfTwists(){
+  if (!left() || !(L.limit && twists >= L.limit)) return;
+  document.getElementById('winTitle').textContent = 'Out of twists';
+  document.getElementById('winStars').innerHTML = '';
+  document.getElementById('winText').textContent = `This one needs a smarter order: one twist can clear more than one line. Try again (free), or Undo.`;
+  document.getElementById('bNext').textContent = 'Undo';
+  outMode = true; document.getElementById('bReplay').textContent = '↻ Try again';
+  document.getElementById('win').classList.remove('hidden');
+}
+let outMode = false;
+function win(){ outMode = false; document.getElementById('bReplay').textContent = '↻ Replay';
   const stars = twists <= L.par ? 3 : twists <= L.par + 2 ? 2 : 1;
   if ((best[cur] || 0) < stars) { best[cur] = stars; store.set('rt_best', best); }
-  document.getElementById('winTitle').textContent = cur === LEVELS.length ? 'All 15 cleared!' : 'Cleared!';
+  document.getElementById('winTitle').textContent = cur === LEVELS.length ? `All ${LEVELS.length} cleared!` : (cur === 15 ? 'Warm-up done! Challenge levels next' : 'Cleared!');
   document.getElementById('winStars').innerHTML = [1,2,3].map(i => `<span class="${i<=stars?'':'off'}">★</span>`).join('');
   document.getElementById('winText').textContent = stars === 3 ? `${twists} twists: perfect (par ${L.par}).` : `${twists} twists. Par is ${L.par}: try fewer for 3 stars.`;
   document.getElementById('bNext').textContent = cur === LEVELS.length ? 'Levels' : 'Next ›';
@@ -274,8 +286,8 @@ cv.addEventListener('pointercancel', () => { drag = null; });
 
 document.getElementById('bUndo').onclick = () => { const u = undo.pop(); if (!u) return; rings = u.rings; offs = u.offs; twists = u.twists; anim = []; hud(); };
 document.getElementById('bRestart').onclick = () => load(cur);
-document.getElementById('bReplay').onclick = () => { document.getElementById('win').classList.add('hidden'); load(cur); };
-document.getElementById('bNext').onclick = () => { document.getElementById('win').classList.add('hidden'); if (cur < LEVELS.length) load(cur + 1); else openLevels(); };
+document.getElementById('bReplay').onclick = () => { outMode = false; document.getElementById('win').classList.add('hidden'); load(cur); };
+document.getElementById('bNext').onclick = () => { document.getElementById('win').classList.add('hidden'); if (outMode) { outMode = false; document.getElementById('bUndo').click(); return; } if (cur < LEVELS.length) load(cur + 1); else openLevels(); };
 function openLevels(){
   const g = document.getElementById('grid'); g.innerHTML = '';
   LEVELS.forEach((_, i) => { const n = i + 1, b = document.createElement('button'); const s = best[n] || 0;
