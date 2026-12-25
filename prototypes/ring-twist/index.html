@@ -5,46 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Ring Twist Prototype</title>
 <style>
-:root{--bg:#eaeef5;--card:#ffffff;--ink:#1c2233;--muted:#5f6779;--line:#d6dce8;--accent:#3b5bdb;--gold:#d9a400}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#171a22;--card:#20242f;--ink:#eef0f5;--muted:#9aa1b2;--line:#2e3340;--accent:#7b93ff;--gold:#f2c230;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171a22;--card:#20242f;--ink:#eef0f5;--muted:#9aa1b2;--line:#2e3340;--accent:#7b93ff;--gold:#f2c230;color-scheme:dark}
+/* Calm palette: soft dawn background, gentle pastel tiles (v2, CEO game bar 25 Dec) */
+:root{--bg1:#f6f1fb;--bg2:#fdeee6;--card:#ffffff;--ink:#2b2f45;--muted:#7a7f95;--line:#e6e1ef;--accent:#7c6cf0;--gold:#e9b33c;--track:#f4f1f8;--locked:#dcd7e3;--linked:#e4defd}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg1:#1b1d2e;--bg2:#24203a;--card:#262a3f;--ink:#eef0f7;--muted:#9ea3ba;--line:#33384f;--accent:#a69bff;--gold:#f2c654;--track:#2c3048;--locked:#3d4157;--linked:#3b3668;color-scheme:dark}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
-#app{display:flex;flex-direction:column;height:100%;max-width:520px;margin:0 auto;padding-block:10px 14px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+html,body{margin:0;height:100%;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+body{background:linear-gradient(165deg,var(--bg1),var(--bg2))}
+#app{display:flex;flex-direction:column;height:100%;max-width:520px;margin:0 auto;padding-block:12px 14px;padding-left:max(18px, env(safe-area-inset-left, 0px));padding-right:max(18px, env(safe-area-inset-right, 0px))}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
-.title{font-weight:800;font-size:18px;letter-spacing:.2px}
-.sub{font-size:13px;color:var(--muted)}
-.chip{font-size:14px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
-#tip{min-height:44px;margin:6px 0 2px;text-align:center;font-size:15px;line-height:1.35;font-weight:600}
+.title{font-weight:800;font-size:19px;letter-spacing:.3px}
+.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.hr{display:flex;gap:8px;align-items:center}
+.chip{font-size:14px;font-weight:700;background:var(--card);border-radius:999px;padding:8px 14px;white-space:nowrap;box-shadow:0 2px 10px rgba(60,40,120,.08);transition:transform .2s}
+.chip.bump{transform:scale(1.1)}
+.chip.low{color:#e0605a}
+.icon{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:17px}
+#tip{min-height:44px;margin:8px 0 0;text-align:center;font-size:15px;line-height:1.4;font-weight:600;color:var(--muted);transition:opacity .3s}
 #stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
 canvas{touch-action:none;display:block}
 footer{display:flex;gap:10px;justify-content:center;padding-top:8px}
-button{font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:48px;padding:0 16px;cursor:pointer}
-button:active{transform:scale(.97)}
+button{font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--card);border:0;border-radius:16px;min-height:50px;padding:0 18px;cursor:pointer;box-shadow:0 2px 10px rgba(60,40,120,.08);transition:transform .12s, opacity .2s}
+button:active{transform:scale(.94)}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-button:disabled{opacity:.4}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.overlay{position:fixed;inset:0;background:rgba(10,12,20,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+button:disabled{opacity:.35}
+button.primary{background:var(--accent);color:#fff}
+.overlay{position:fixed;inset:0;background:rgba(30,24,60,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
 .overlay.hidden{display:none}
-.card{background:var(--card);border-radius:22px;padding:22px 20px;width:100%;max-width:360px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.card{background:var(--card);border-radius:26px;padding:24px 20px;width:100%;max-width:360px;text-align:center;box-shadow:0 16px 50px rgba(30,20,80,.25);animation:pop .32s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 .card h2{margin:0 0 6px;font-size:24px}
-.stars{font-size:38px;letter-spacing:6px;color:var(--gold);margin:6px 0}
+.stars{font-size:40px;letter-spacing:8px;color:var(--gold);margin:6px 0}
+.stars span{display:inline-block;animation:star .4s cubic-bezier(.2,1.6,.4,1) both}
+.stars span:nth-child(2){animation-delay:.12s}.stars span:nth-child(3){animation-delay:.24s}
+@keyframes star{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0)}}
 .stars .off{color:var(--line)}
-.card p{margin:6px 0 14px;color:var(--muted);font-size:15px}
+.card p{margin:6px 0 16px;color:var(--muted);font-size:15px;line-height:1.4}
 .card .row{display:flex;gap:10px;justify-content:center}
 #grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 16px}
-#grid button{padding:0;min-height:52px;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+#grid button{padding:0;min-height:52px;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:none;background:var(--track)}
+#grid button.ch{background:var(--linked)}
 #grid small{font-size:10px;color:var(--gold);letter-spacing:1px}
-#toast{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+#toast{position:absolute;left:50%;top:6px;transform:translateX(-50%);background:var(--ink);color:var(--card);font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 #toast.show{opacity:.92}
-.proto{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+.proto{font-size:11px;color:var(--muted);text-align:center;margin-top:6px;opacity:.7}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <div><div class="title">Ring Twist</div><div class="sub" id="lvlLabel">Level 1 / 15</div></div>
-    <div class="chip" id="twists">Twists 0 · Par 1</div>
+    <div><div class="title">Ring Twist</div><div class="sub" id="lvlLabel">Level 1</div></div>
+    <div class="hr"><div class="chip" id="twists">Par 1</div><button class="icon" id="bSound" aria-label="Sound on or off">🔊</button></div>
   </header>
   <div id="tip"></div>
   <div id="stage"><canvas id="cv"></canvas><div id="toast"></div></div>
@@ -53,7 +63,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
     <button id="bRestart" aria-label="Restart">↻ Restart</button>
     <button id="bLevels" aria-label="Levels">▦ Levels</button>
   </footer>
-  <div class="proto">Private prototype · no ads · Yebee Games</div>
+  <div class="proto">Private prototype v2 · no ads · Yebee Games</div>
 </div>
 
 <div class="overlay hidden" id="win"><div class="card">
@@ -70,34 +80,55 @@ button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 </div></div>
 
 <script>
-const LEVELS = [{"n":1,"S":4,"rings":[[-1,-1,0,-1],[0,-1,-1,-1]],"locked":[],"links":[],"par":1,"tip":"tut"},{"n":2,"S":4,"rings":[[0,-1,-1,1],[1,-1,0,-1]],"locked":[],"links":[],"par":2,"tip":""},{"n":3,"S":6,"rings":[[-1,-1,2,-1,0,1],[-1,1,0,2,-1,-1]],"locked":[],"links":[],"par":3,"tip":""},{"n":4,"S":6,"rings":[[-1,0,-1,-1,-1,1],[-1,-1,-1,-1,0,1],[-1,0,-1,-1,1,-1]],"locked":[],"links":[],"par":3,"tip":"three"},{"n":5,"S":6,"rings":[[-1,2,-1,0,1,-1],[1,0,2,-1,-1,-1],[-1,1,0,-1,-1,2]],"locked":[],"links":[],"par":5,"tip":""},{"n":6,"S":8,"rings":[[-1,-1,0,-1,-1,-1,2,1],[-1,-1,-1,2,-1,-1,1,0],[-1,-1,0,1,2,-1,-1,-1]],"locked":[],"links":[],"par":4,"tip":""},{"n":7,"S":6,"rings":[[-1,-1,2,-1,0,1],[0,2,-1,-1,1,-1],[-1,2,-1,0,1,-1]],"locked":[1],"links":[],"par":3,"tip":"lock"},{"n":8,"S":8,"rings":[[1,3,0,-1,-1,-1,-1,2],[1,0,-1,-1,3,-1,2,-1],[3,-1,2,1,-1,-1,0,-1]],"locked":[0],"links":[],"par":5,"tip":""},{"n":9,"S":6,"rings":[[-1,-1,-1,2,1,0],[-1,1,-1,0,-1,2],[-1,-1,-1,2,1,0]],"locked":[],"links":[[0,2]],"par":3,"tip":"link"},{"n":10,"S":8,"rings":[[0,-1,-1,1,-1,2,-1,3],[-1,3,-1,-1,-1,0,2,1],[-1,3,-1,-1,-1,0,2,1]],"locked":[],"links":[[1,2]],"par":4,"tip":""},{"n":11,"S":6,"rings":[[-1,0,-1,1,-1,2],[1,-1,0,-1,-1,2],[-1,2,1,0,-1,-1],[-1,1,0,-1,-1,2]],"locked":[],"links":[],"par":5,"tip":"four"},{"n":12,"S":8,"rings":[[1,2,0,-1,-1,-1,-1,3],[-1,-1,0,-1,-1,1,2,3],[0,-1,-1,1,3,-1,2,-1],[0,-1,3,-1,2,-1,-1,1]],"locked":[],"links":[],"par":7,"tip":""},{"n":13,"S":8,"rings":[[-1,0,-1,-1,-1,2,3,1],[-1,0,-1,-1,-1,2,3,1],[3,-1,1,0,2,-1,-1,-1],[0,-1,-1,-1,-1,2,3,1]],"locked":[2],"links":[[0,1]],"par":6,"tip":""},{"n":14,"S":8,"rings":[[3,-1,-1,0,-1,2,3,1],[0,3,-1,-1,3,-1,1,2],[1,-1,0,3,3,-1,-1,2],[0,3,-1,-1,3,-1,1,2]],"locked":[],"links":[[1,3]],"par":6,"tip":""},{"n":15,"S":8,"rings":[[-1,3,1,2,-1,-1,0,4],[-1,4,-1,0,-1,1,2,3],[3,1,-1,0,2,-1,4,-1],[3,1,-1,0,2,-1,4,-1]],"locked":[0],"links":[[2,3]],"par":7,"tip":""},{"n":16,"S":8,"rings":[[-1,0,1,4,-1,3,2,-1],[4,3,0,-1,-1,2,-1,1],[4,3,-1,0,-1,2,1,-1]],"locked":[],"links":[],"par":6,"tip":"limit","limit":7},{"n":17,"S":8,"rings":[[2,4,3,0,-1,-1,-1,1],[-1,-1,4,-1,2,1,0,3],[2,4,3,0,-1,-1,-1,1],[-1,-1,2,1,4,-1,0,3]],"locked":[],"links":[[0,2]],"par":6,"tip":"","limit":7},{"n":18,"S":8,"rings":[[0,1,3,-1,5,-1,4,2],[2,4,0,-1,5,-1,1,3],[5,4,-1,3,2,-1,1,0]],"locked":[],"links":[],"par":7,"tip":"","limit":8},{"n":19,"S":8,"rings":[[5,2,4,-1,1,2,0,3],[3,2,2,1,5,-1,0,4],[0,4,2,-1,1,5,2,3]],"locked":[],"links":[],"par":7,"tip":"","limit":8},{"n":20,"S":8,"rings":[[0,2,-1,1,3,4,6,5],[3,4,1,2,5,6,-1,0],[3,1,2,0,4,6,5,-1]],"locked":[],"links":[],"par":7,"tip":"","limit":8},{"n":21,"S":6,"rings":[[3,-1,0,2,-1,1],[-1,1,0,2,3,-1],[0,-1,1,-1,2,3],[2,-1,3,-1,0,1]],"locked":[],"links":[],"par":7,"tip":"","limit":8},{"n":22,"S":8,"rings":[[-1,0,4,3,-1,-1,2,1],[-1,0,4,3,-1,-1,2,1],[0,3,4,-1,1,-1,-1,2],[-1,2,-1,0,4,-1,1,3]],"locked":[3],"links":[[0,1]],"par":7,"tip":"","limit":8},{"n":23,"S":8,"rings":[[3,-1,0,2,1,4,-1,5],[5,2,1,-1,-1,4,3,0],[5,2,1,-1,-1,4,3,0],[3,1,0,-1,-1,2,5,4]],"locked":[0],"links":[[1,2]],"par":7,"tip":"","limit":8},{"n":24,"S":8,"rings":[[1,6,4,3,2,5,0,-1],[1,-1,6,4,0,2,3,5],[4,3,5,0,-1,6,1,2],[1,6,4,3,2,5,0,-1]],"locked":[2],"links":[[0,3]],"par":9,"tip":"","limit":10},{"n":25,"S":8,"rings":[[-1,4,2,0,1,3,5,-1],[-1,0,5,3,4,-1,1,2],[5,0,2,-1,4,-1,3,1],[3,0,1,-1,4,2,-1,5]],"locked":[],"links":[],"par":10,"tip":"","limit":11},{"n":26,"S":8,"rings":[[4,-1,2,0,1,-1,-1,3],[3,1,0,2,-1,-1,4,-1],[4,0,3,1,-1,-1,2,-1],[4,-1,-1,-1,2,1,0,3]],"locked":[1],"links":[],"par":11,"tip":"","limit":12},{"n":27,"S":8,"rings":[[3,1,2,0,-1,4,5,0],[2,-1,5,3,0,0,4,1],[-1,0,1,4,5,0,3,2],[5,0,-1,0,4,3,1,2]],"locked":[],"links":[],"par":11,"tip":"","limit":12},{"n":28,"S":8,"rings":[[3,6,2,0,1,4,5,0],[5,0,1,4,0,2,3,6],[0,1,3,0,4,6,5,2],[5,1,4,0,3,6,2,0]],"locked":[],"links":[],"par":11,"tip":"","limit":12},{"n":29,"S":8,"rings":[[4,-1,5,2,0,1,3,6],[0,-1,6,5,1,4,2,3],[0,6,2,3,4,5,-1,1],[1,5,6,3,-1,2,0,4]],"locked":[],"links":[],"par":13,"tip":"","limit":14},{"n":30,"S":8,"rings":[[1,2,7,0,4,3,6,5],[3,0,1,2,6,7,5,4],[1,2,6,0,5,4,7,3],[2,6,1,5,3,4,7,0]],"locked":[],"links":[],"par":13,"tip":"","limit":14}];
-// tile colours + a shape on each, so colour-blind players can still match lines
-const COLS = ['#e8514a','#3b7ddd','#f2b705','#2fae66','#9b59d0'];
+const LEVELS = [{"n":1,"S":4,"rings":[[-1,-1,0,-1],[0,-1,-1,-1]],"locked":[],"links":[],"par":1,"tip":"tut"},{"n":2,"S":6,"rings":[[-1,0,-1,-1,-1,1],[-1,-1,-1,-1,0,1],[-1,0,-1,-1,1,-1]],"locked":[],"links":[],"par":3,"tip":"three"},{"n":3,"S":6,"rings":[[-1,-1,2,-1,0,1],[0,2,-1,-1,1,-1],[-1,2,-1,0,1,-1]],"locked":[1],"links":[],"par":3,"tip":"lock"},{"n":4,"S":6,"rings":[[-1,-1,-1,2,1,0],[-1,1,-1,0,-1,2],[-1,-1,-1,2,1,0]],"locked":[],"links":[[0,2]],"par":3,"tip":"link"},{"n":5,"S":6,"rings":[[-1,0,-1,1,-1,2],[1,-1,0,-1,-1,2],[-1,2,1,0,-1,-1],[-1,1,0,-1,-1,2]],"locked":[],"links":[],"par":5,"tip":"four"},{"n":6,"S":8,"rings":[[-1,0,1,4,-1,3,2,-1],[4,3,0,-1,-1,2,-1,1],[4,3,-1,0,-1,2,1,-1]],"locked":[],"links":[],"par":6,"tip":"limit","limit":7},{"n":7,"S":8,"rings":[[2,4,3,0,-1,-1,-1,1],[-1,-1,4,-1,2,1,0,3],[2,4,3,0,-1,-1,-1,1],[-1,-1,2,1,4,-1,0,3]],"locked":[],"links":[[0,2]],"par":6,"tip":"","limit":7},{"n":8,"S":8,"rings":[[0,1,3,-1,5,-1,4,2],[2,4,0,-1,5,-1,1,3],[5,4,-1,3,2,-1,1,0]],"locked":[],"links":[],"par":7,"tip":"","limit":8},{"n":9,"S":8,"rings":[[5,2,4,-1,1,2,0,3],[3,2,2,1,5,-1,0,4],[0,4,2,-1,1,5,2,3]],"locked":[],"links":[],"par":7,"tip":"","limit":8},{"n":10,"S":8,"rings":[[0,2,-1,1,3,4,6,5],[3,4,1,2,5,6,-1,0],[3,1,2,0,4,6,5,-1]],"locked":[],"links":[],"par":7,"tip":"","limit":8},{"n":11,"S":6,"rings":[[3,-1,0,2,-1,1],[-1,1,0,2,3,-1],[0,-1,1,-1,2,3],[2,-1,3,-1,0,1]],"locked":[],"links":[],"par":7,"tip":"","limit":8},{"n":12,"S":8,"rings":[[-1,0,4,3,-1,-1,2,1],[-1,0,4,3,-1,-1,2,1],[0,3,4,-1,1,-1,-1,2],[-1,2,-1,0,4,-1,1,3]],"locked":[3],"links":[[0,1]],"par":7,"tip":"","limit":8},{"n":13,"S":8,"rings":[[3,-1,0,2,1,4,-1,5],[5,2,1,-1,-1,4,3,0],[5,2,1,-1,-1,4,3,0],[3,1,0,-1,-1,2,5,4]],"locked":[0],"links":[[1,2]],"par":7,"tip":"","limit":8},{"n":14,"S":8,"rings":[[1,6,4,3,2,5,0,-1],[1,-1,6,4,0,2,3,5],[4,3,5,0,-1,6,1,2],[1,6,4,3,2,5,0,-1]],"locked":[2],"links":[[0,3]],"par":9,"tip":"","limit":10},{"n":15,"S":8,"rings":[[-1,4,2,0,1,3,5,-1],[-1,0,5,3,4,-1,1,2],[5,0,2,-1,4,-1,3,1],[3,0,1,-1,4,2,-1,5]],"locked":[],"links":[],"par":10,"tip":"","limit":11},{"n":16,"S":8,"rings":[[4,-1,2,0,1,-1,-1,3],[3,1,0,2,-1,-1,4,-1],[4,0,3,1,-1,-1,2,-1],[4,-1,-1,-1,2,1,0,3]],"locked":[1],"links":[],"par":11,"tip":"","limit":12},{"n":17,"S":8,"rings":[[3,1,2,0,-1,4,5,0],[2,-1,5,3,0,0,4,1],[-1,0,1,4,5,0,3,2],[5,0,-1,0,4,3,1,2]],"locked":[],"links":[],"par":11,"tip":"","limit":12},{"n":18,"S":8,"rings":[[3,6,2,0,1,4,5,0],[5,0,1,4,0,2,3,6],[0,1,3,0,4,6,5,2],[5,1,4,0,3,6,2,0]],"locked":[],"links":[],"par":11,"tip":"","limit":12},{"n":19,"S":8,"rings":[[4,-1,5,2,0,1,3,6],[0,-1,6,5,1,4,2,3],[0,6,2,3,4,5,-1,1],[1,5,6,3,-1,2,0,4]],"locked":[],"links":[],"par":13,"tip":"","limit":14},{"n":20,"S":8,"rings":[[1,2,7,0,4,3,6,5],[3,0,1,2,6,7,5,4],[1,2,6,0,5,4,7,3],[2,6,1,5,3,4,7,0]],"locked":[],"links":[],"par":13,"tip":"","limit":14}];
+const TUT = Math.max(0, LEVELS.findIndex(l => l.limit)); // levels before the first challenge = tutorial
+// soft but clearly different colours; each also has a shape for colour-blind players
+const COLS = ['#f0877f','#6fa8ef','#f4c45a','#5ec495','#ad93e0'];
 const SHAPES = ['circle','square','triangle','diamond','star'];
 const TIPS = {
-  tut:  'Drag a ring to turn it. Line up one colour from the edge to the middle and it clears.',
-  three:'Three rings now. A line needs the same colour in every ring.',
-  lock: 'The grey ring with a lock can\'t turn. Line the others up with it.',
-  link: 'Gold rings are linked: turn one and the other gold ring turns too.',
-  four: 'Four rings. Clear every tile to win.',
-  limit: 'Challenge levels: only a few twists. Plan so one twist clears more than one line.'
+  tut:  'Drag a ring to turn it. Line up one colour from the edge to the middle.',
+  three:'Three rings. A line needs the same colour in every ring.',
+  lock: 'The grey ring is locked. Line the others up with it.',
+  link: 'Purple-tinted rings are linked: they turn together.',
+  four: 'Four rings. Clear every tile.',
+  limit:'Now the real puzzle: few twists. Make one twist clear two lines at once.'
 };
 const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v==null? d : JSON.parse(v);}catch(e){return d;} },
                 set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 
+// ---------- gentle sound (Web Audio, no files) ----------
+let AC = null, soundOn = store.get('rt_sound', true);
+const PENTA = [0, 2, 4, 7, 9, 12, 14, 16];
+function tone(freq, dur, vol, type){
+  if (!soundOn) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur + 0.02);
+  } catch(e) {}
+}
+const sTick = () => tone(660, 0.05, 0.035, 'triangle');
+function sClear(i){ const f = 523.25 * Math.pow(2, PENTA[Math.min(i, 7)] / 12); tone(f, 0.55, 0.11); tone(f * 2, 0.35, 0.025); }
+function sWin(){ [0, 4, 7, 12].forEach((n, i) => setTimeout(() => tone(523.25 * Math.pow(2, n / 12), 0.6, 0.09), i * 110)); }
+const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch(e) {} };
+
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-let L, rings, offs, twists, undo, best = store.get('rt_best', {}), cur = 1;
-let drag = null, anim = [], size = 300, cx = 150, cy = 150, R0 = 30, RW = 30, firstTwistDone = false, shake = null;
+let L, rings, offs, twists, undo, best = store.get('rt_best2', {}), cur = 1;
+let drag = null, anim = [], parts = [], pops = [], settle = null, busy = false;
+let size = 300, cx = 150, cy = 150, R0 = 30, RW = 30, firstTwistDone = false, shake = null;
 
 function unitOf(r){ if (L.locked.includes(r)) return null; const g = new Set([r]); for (const [a,b] of L.links) if (g.has(a)||g.has(b)) { g.add(a); g.add(b); } return [...g]; }
-function tileAt(r, spoke){ return rings[r][((spoke - offs[r]) % L.S + L.S) % L.S]; }
-function matching(o){ // spokes that would clear with offsets o
+const mod = (a, m) => ((a % m) + m) % m;
+function tileAt(r, spoke){ return rings[r][mod(spoke - offs[r], L.S)]; }
+function matching(o){
   const out = [];
   for (let p = 0; p < L.S; p++) {
-    const c0 = rings[0][((p - o[0]) % L.S + L.S) % L.S];
+    const c0 = rings[0][mod(p - o[0], L.S)];
     if (c0 < 0) continue;
     let ok = true;
-    for (let r = 1; r < rings.length; r++) if (rings[r][((p - o[r]) % L.S + L.S) % L.S] !== c0) { ok = false; break; }
+    for (let r = 1; r < rings.length; r++) if (rings[r][mod(p - o[r], L.S)] !== c0) { ok = false; break; }
     if (ok) out.push(p);
   }
   return out;
@@ -107,54 +138,80 @@ function left(){ let n = 0; for (const row of rings) for (const c of row) if (c 
 function load(n){
   cur = n; L = LEVELS[n-1];
   rings = L.rings.map(r => r.slice()); offs = rings.map(() => 0);
-  twists = 0; undo = []; anim = []; drag = null;
-  document.getElementById('lvlLabel').textContent = `Level ${n} / ${LEVELS.length}`;
-  document.getElementById('tip').textContent = TIPS[L.tip] || 'Line up one colour from the edge to the middle.';
-  store.set('rt_cur', n);
+  twists = 0; undo = []; anim = []; parts = []; pops = []; drag = null; settle = null; busy = false;
+  document.getElementById('lvlLabel').textContent = n <= TUT ? `Learn ${n} / ${TUT}` : `Level ${n - TUT} / ${LEVELS.length - TUT}`;
+  document.getElementById('tip').textContent = TIPS[L.tip] || '';
+  store.set('rt_cur2', n);
   hud(); layout();
 }
 function hud(){
-  document.getElementById('twists').textContent = L.limit ? `Twists left ${Math.max(0, L.limit - twists)} · Par ${L.par}` : `Twists ${twists} · Par ${L.par}`;
+  const c = document.getElementById('twists');
+  if (L.limit) { const l = Math.max(0, L.limit - twists); c.textContent = `${l} twist${l === 1 ? '' : 's'} left`; c.classList.toggle('low', l <= 1); }
+  else { c.textContent = `Twists ${twists} · Par ${L.par}`; c.classList.remove('low'); }
+  c.classList.add('bump'); setTimeout(() => c.classList.remove('bump'), 160);
   document.getElementById('bUndo').disabled = !undo.length;
 }
-function doTwist(r, k){ if (L.limit && twists >= L.limit && left()) { toast('Out of twists: Undo or Try again'); return; } // r = ring touched, k = steps clockwise (any int)
+function doTwist(r, k, fromDelta){
+  if (busy) return false;
+  if (L.limit && twists >= L.limit && left()) { toast('Out of twists: Undo or Try again'); return false; }
   const u = unitOf(r); if (!u) return false;
-  k = ((k % L.S) + L.S) % L.S; if (!k) return false;
+  const step = Math.PI * 2 / L.S;
+  const kk = mod(k, L.S);
+  if (!kk) { if (fromDelta) settle = { unit: u, from: fromDelta, t: performance.now() }; return false; }
   undo.push({ rings: rings.map(x => x.slice()), offs: offs.slice(), twists });
-  for (const x of u) offs[x] = (offs[x] + k) % L.S;
+  for (const x of u) offs[x] = (offs[x] + kk) % L.S;
   twists++; firstTwistDone = true;
-  // clear every full line of one colour (repeat until stable, like the solver)
-  for (;;) {
-    const m = matching(offs); if (!m.length) break;
-    for (const p of m) {
-      const c = tileAt(0, p);
-      anim.push({ p, c, t: performance.now() });
-      for (let x = 0; x < rings.length; x++) rings[x][((p - offs[x]) % L.S + L.S) % L.S] = -1;
+  // ease the ring the last bit into place instead of jumping
+  settle = { unit: u, from: (fromDelta == null ? 0 : fromDelta) - k * step, t: performance.now() };
+  sTick(); buzz(8); hud();
+  busy = true;
+  setTimeout(() => {                       // clear after the ring has settled
+    busy = false;
+    let lines = 0;
+    for (;;) {
+      const m = matching(offs); if (!m.length) break;
+      for (const p of m) {
+        const c = tileAt(0, p);
+        anim.push({ p, c, t: performance.now() + lines * 70 });
+        burst(p, c, lines);
+        setTimeout(((i) => () => sClear(i))(lines), lines * 70);
+        lines++;
+        for (let x = 0; x < rings.length; x++) rings[x][mod(p - offs[x], L.S)] = -1;
+      }
     }
-  }
-  hud();
-  if (!left()) setTimeout(win, 520);
-  else if (L.limit && twists >= L.limit) setTimeout(outOfTwists, 520);
+    if (lines) buzz(lines > 1 ? [18, 40, 18] : 18);
+    if (lines >= 2) pops.push({ text: lines === 2 ? 'Double!' : lines === 3 ? 'Triple!' : 'Amazing!', t: performance.now() });
+    if (!left()) setTimeout(win, 650);
+    else if (L.limit && twists >= L.limit) setTimeout(outOfTwists, 600);
+  }, 170);
   return true;
 }
+function burst(p, c, delay){
+  const step = Math.PI * 2 / L.S, a = -Math.PI/2 + p * step, t = performance.now() + delay * 70;
+  for (let i = 0; i < 16; i++) {
+    const d = R0 + Math.random() * rings.length * RW, sp = 0.6 + Math.random() * 1.6, aa = a + (Math.random() - .5) * 1.2;
+    parts.push({ x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d, vx: Math.cos(aa) * sp, vy: Math.sin(aa) * sp - .4, c: COLS[c], t, r: 2 + Math.random() * 3 });
+  }
+}
+let outMode = false;
 function outOfTwists(){
   if (!left() || !(L.limit && twists >= L.limit)) return;
   document.getElementById('winTitle').textContent = 'Out of twists';
   document.getElementById('winStars').innerHTML = '';
-  document.getElementById('winText').textContent = `This one needs a smarter order: one twist can clear more than one line. Try again (free), or Undo.`;
+  document.getElementById('winText').textContent = 'So close! Try a different order: one twist can clear two lines. Trying again is free.';
   document.getElementById('bNext').textContent = 'Undo';
   outMode = true; document.getElementById('bReplay').textContent = '↻ Try again';
   document.getElementById('win').classList.remove('hidden');
 }
-let outMode = false;
 function win(){ outMode = false; document.getElementById('bReplay').textContent = '↻ Replay';
   const stars = twists <= L.par ? 3 : twists <= L.par + 2 ? 2 : 1;
-  if ((best[cur] || 0) < stars) { best[cur] = stars; store.set('rt_best', best); }
-  document.getElementById('winTitle').textContent = cur === LEVELS.length ? `All ${LEVELS.length} cleared!` : (cur === 15 ? 'Warm-up done! Challenge levels next' : 'Cleared!');
+  if ((best[cur] || 0) < stars) { best[cur] = stars; store.set('rt_best2', best); }
+  document.getElementById('winTitle').textContent = cur === LEVELS.length ? 'All levels cleared!' : (cur === TUT ? 'You know the rules! Now the real puzzles' : ['Lovely!','Nice!','Smooth!','Cleared!'][cur % 4]);
   document.getElementById('winStars').innerHTML = [1,2,3].map(i => `<span class="${i<=stars?'':'off'}">★</span>`).join('');
-  document.getElementById('winText').textContent = stars === 3 ? `${twists} twists: perfect (par ${L.par}).` : `${twists} twists. Par is ${L.par}: try fewer for 3 stars.`;
+  document.getElementById('winText').textContent = stars === 3 ? `${twists} twist${twists === 1 ? "" : "s"}: perfect.` : `${twists} twists. Par is ${L.par}: can you do it in fewer?`;
   document.getElementById('bNext').textContent = cur === LEVELS.length ? 'Levels' : 'Next ›';
   document.getElementById('win').classList.remove('hidden');
+  sWin(); buzz([20, 60, 30]);
 }
 
 // ---------- layout + drawing ----------
@@ -165,90 +222,114 @@ function layout(){
   cv.width = size * dpr; cv.height = size * dpr; cv.style.width = size + 'px'; cv.style.height = size + 'px';
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   cx = cy = size / 2;
-  const n = L.rings.length, outer = size / 2 - 6;
-  R0 = outer * (n >= 4 ? 0.22 : 0.26);       // centre hub radius
-  RW = (outer - R0) / n;                      // ring width
+  const n = L.rings.length, outer = size / 2 - 10;
+  R0 = outer * (n >= 4 ? 0.22 : 0.26);
+  RW = (outer - R0) / n;
 }
+const cssCache = {};
 function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
-function ringRadii(r){ return [R0 + r * RW + 2, R0 + (r + 1) * RW - 2]; } // r=0 innermost
+function ringRadii(r){ return [R0 + r * RW + 3, R0 + (r + 1) * RW - 3]; }
 function shapePath(kind, x, y, s){
   ctx.beginPath();
   if (kind === 'circle') ctx.arc(x, y, s, 0, Math.PI*2);
-  else if (kind === 'square') ctx.rect(x - s*.85, y - s*.85, s*1.7, s*1.7);
+  else if (kind === 'square') { const h = s*.85; ctx.roundRect ? ctx.roundRect(x-h, y-h, h*2, h*2, s*.3) : ctx.rect(x-h, y-h, h*2, h*2); }
   else if (kind === 'triangle') { ctx.moveTo(x, y - s*1.1); ctx.lineTo(x + s, y + s*.75); ctx.lineTo(x - s, y + s*.75); ctx.closePath(); }
   else if (kind === 'diamond') { ctx.moveTo(x, y - s*1.15); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s*1.15); ctx.lineTo(x - s, y); ctx.closePath(); }
   else { for (let i = 0; i < 10; i++) { const a = -Math.PI/2 + i*Math.PI/5, rr = i%2 ? s*.5 : s*1.15; i ? ctx.lineTo(x+rr*Math.cos(a), y+rr*Math.sin(a)) : ctx.moveTo(x+rr*Math.cos(a), y+rr*Math.sin(a)); } ctx.closePath(); }
 }
+const easeOut = k => 1 - Math.pow(1 - k, 3);
 function draw(now){
   const S = L.S, step = Math.PI * 2 / S, n = rings.length;
-  const card = css('--card'), line = css('--line'), ink = css('--ink'), gold = css('--gold');
+  const card = css('--card'), track = css('--track'), ink = css('--ink'), accent = css('--accent');
   ctx.clearRect(0, 0, size, size);
-  // live rotation (radians) per ring while dragging
   const extra = rings.map(() => 0);
   let previewOffs = offs;
   if (drag && drag.unit) {
     for (const x of drag.unit) extra[x] = drag.delta;
     const k = Math.round(drag.delta / step);
-    previewOffs = offs.map((o, x) => drag.unit.includes(x) ? (((o + k) % S) + S) % S : o);
+    previewOffs = offs.map((o, x) => drag.unit.includes(x) ? mod(o + k, S) : o);
+  } else if (settle) {
+    const k = Math.min(1, (now - settle.t) / 170);
+    for (const x of settle.unit) extra[x] = settle.from * (1 - easeOut(k));
+    if (k >= 1) settle = null;
   }
   if (shake && now - shake.t < 300) extra[shake.r] += Math.sin((now - shake.t) / 22) * 0.05;
-  const glow = matching(previewOffs);
-  // spoke guide lines (the "lines" players fill)
-  ctx.strokeStyle = line; ctx.lineWidth = 1;
-  for (let p = 0; p < S; p++) {
-    const a = -Math.PI/2 + p*step;
-    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a)*R0*0.55, cy + Math.sin(a)*R0*0.55); ctx.lineTo(cx + Math.cos(a)*(size/2-1), cy + Math.sin(a)*(size/2-1)); ctx.stroke();
-  }
+  const glow = drag ? matching(previewOffs) : [];
+  // soft shadow under the whole disc
+  ctx.save(); ctx.shadowColor = 'rgba(70,50,140,.18)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
+  ctx.beginPath(); ctx.arc(cx, cy, R0 + n * RW, 0, Math.PI * 2); ctx.fillStyle = card; ctx.fill(); ctx.restore();
+  // small dots on the rim mark the lines
+  ctx.fillStyle = css('--line');
+  for (let p = 0; p < S; p++) { const a = -Math.PI/2 + p*step, d = R0 + n*RW + 6; ctx.beginPath(); ctx.arc(cx + Math.cos(a)*d, cy + Math.sin(a)*d, 2.2, 0, Math.PI*2); ctx.fill(); }
   for (let r = 0; r < n; r++) {
-    const [ri, ro] = ringRadii(r), locked = L.locked.includes(r);
-    // ring track
-    ctx.beginPath(); ctx.arc(cx, cy, ro, 0, Math.PI*2); ctx.arc(cx, cy, ri, 0, Math.PI*2, true);
-    const dark = matchMedia('(prefers-color-scheme: dark)').matches, linked = L.links.some(l => l.includes(r));
-    ctx.fillStyle = locked ? (dark ? '#3a3f4c' : '#cfcabf') : linked ? (dark ? '#5a4a12' : '#f7dc7a') : card; ctx.fill();
-    if (drag && drag.unit && drag.unit.includes(r)) { ctx.strokeStyle = css('--accent'); ctx.lineWidth = 2; ctx.stroke(); }
+    const [ri, ro] = ringRadii(r), locked = L.locked.includes(r), linked = L.links.some(l => l.includes(r));
+    ctx.beginPath(); ctx.arc(cx, cy, ro + 1.5, 0, Math.PI*2); ctx.arc(cx, cy, ri - 1.5, 0, Math.PI*2, true);
+    ctx.fillStyle = locked ? css('--locked') : linked ? css('--linked') : track; ctx.fill();
+    if (drag && drag.unit && drag.unit.includes(r)) { ctx.strokeStyle = accent; ctx.lineWidth = 2.5; ctx.stroke(); }
     for (let i = 0; i < S; i++) {
       const c = rings[r][i]; if (c < 0) continue;
-      const sp = (i + offs[r]) % S;
-      const a = -Math.PI/2 + sp*step + extra[r];
-      const gap = 0.035;
+      const sp = (i + offs[r]) % S, a = -Math.PI/2 + sp*step + extra[r], gap = 0.05;
       ctx.beginPath(); ctx.arc(cx, cy, ro - 1, a - step/2 + gap, a + step/2 - gap); ctx.arc(cx, cy, ri + 1, a + step/2 - gap, a - step/2 + gap, true); ctx.closePath();
       ctx.fillStyle = COLS[c]; ctx.fill();
-      const pk = drag && drag.unit && drag.unit.includes(r) ? (((sp + Math.round(drag.delta/step)) % S) + S) % S : sp;
-      if (glow.includes(pk)) { ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); }
-      const mid = (ri + ro) / 2, s = Math.min(RW, mid*step) * 0.17;
+      // light top sheen
+      ctx.save(); ctx.clip();
+      ctx.beginPath(); ctx.arc(cx, cy, ro - 1, a - step/2, a + step/2); ctx.arc(cx, cy, ro - (ro-ri)*0.35, a + step/2, a - step/2, true); ctx.closePath();
+      ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fill(); ctx.restore();
+      const pk = drag && drag.unit && drag.unit.includes(r) ? mod(sp + Math.round(drag.delta/step), S) : sp;
+      if (glow.includes(pk)) {
+        ctx.beginPath(); ctx.arc(cx, cy, ro - 1, a - step/2 + gap, a + step/2 - gap); ctx.arc(cx, cy, ri + 1, a + step/2 - gap, a - step/2 + gap, true); ctx.closePath();
+        ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.globalAlpha = .6 + .4 * Math.sin(now / 90); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+      const mid = (ri + ro) / 2, s = Math.min(RW, mid*step) * 0.15;
       shapePath(SHAPES[c], cx + Math.cos(a)*mid, cy + Math.sin(a)*mid, s);
-      ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill();
     }
-    // ring badges at 12 o'clock edge: lock or link
     if (locked) { const la = -Math.PI/2 + step/2 + extra[r], lm = (ri+ro)/2; drawLock(cx + lm*Math.cos(la), cy + lm*Math.sin(la), Math.min(9, RW*.26)); }
   }
-  // clearing animation: a bright flash along the line
-  anim = anim.filter(f => now - f.t < 500);
+  // line clear: a soft glow sweeping outward
+  anim = anim.filter(f => now - f.t < 520);
   for (const f of anim) {
-    const k = (now - f.t) / 500, a = -Math.PI/2 + f.p*step;
-    ctx.globalAlpha = 1 - k;
-    ctx.beginPath(); ctx.arc(cx, cy, R0 + n*RW, a - step/2*(1+k*.3), a + step/2*(1+k*.3)); ctx.arc(cx, cy, R0, a + step/2, a - step/2, true); ctx.closePath();
+    if (now < f.t) continue;
+    const k = (now - f.t) / 520, a = -Math.PI/2 + f.p*step, w = step/2 * (1 + k * .5);
+    ctx.globalAlpha = (1 - k) * .85;
+    ctx.beginPath(); ctx.arc(cx, cy, R0 + n*RW + k * 10, a - w, a + w); ctx.arc(cx, cy, R0, a + w, a - w, true); ctx.closePath();
     ctx.fillStyle = COLS[f.c]; ctx.fill(); ctx.globalAlpha = 1;
   }
-  // hub: tiles left
-  ctx.beginPath(); ctx.arc(cx, cy, R0 - 4, 0, Math.PI*2); ctx.fillStyle = card; ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.stroke();
+  // particles
+  parts = parts.filter(p => now - p.t < 700);
+  for (const p of parts) {
+    if (now < p.t) continue;
+    const k = (now - p.t) / 700, e = (now - p.t) / 16;
+    ctx.globalAlpha = 1 - k; ctx.fillStyle = p.c;
+    ctx.beginPath(); ctx.arc(p.x + p.vx * e, p.y + p.vy * e + .02 * e * e, p.r * (1 - k * .5), 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // hub
+  ctx.beginPath(); ctx.arc(cx, cy, R0 - 4, 0, Math.PI*2); ctx.fillStyle = card; ctx.fill();
   ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = `800 ${Math.round(R0*0.55)}px system-ui,sans-serif`; ctx.fillText(left(), cx, cy - R0*0.08);
   ctx.font = `600 ${Math.round(R0*0.2)}px system-ui,sans-serif`; ctx.fillStyle = css('--muted'); ctx.fillText('left', cx, cy + R0*0.38);
-  // tutorial hint: curved arrow on the outer ring until the first twist
+  // combo pop
+  pops = pops.filter(p => now - p.t < 1100);
+  for (const p of pops) {
+    const k = (now - p.t) / 1100, sc = k < .2 ? easeOut(k / .2) : 1;
+    ctx.save(); ctx.globalAlpha = k > .7 ? (1 - k) / .3 : 1; ctx.translate(cx, cy - R0 - 18 - k * 30); ctx.scale(sc, sc);
+    ctx.font = `800 ${Math.round(size * 0.075)}px system-ui,sans-serif`; ctx.lineWidth = 6; ctx.strokeStyle = card; ctx.strokeText(p.text, 0, 0);
+    ctx.fillStyle = accent; ctx.fillText(p.text, 0, 0); ctx.restore();
+  }
+  // first-level hint: arrow sliding along the outer ring
   if (cur === 1 && !firstTwistDone && !drag) {
-    const [ri, ro] = ringRadii(n - 1), rr = ro + 0.5, t = (now % 1600) / 1600;
-    const a0 = -Math.PI/2 - 0.2, a1 = a0 + 0.2 + t * (step * 1.0);
-    ctx.strokeStyle = css('--accent'); ctx.lineWidth = 4; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.arc(cx, cy, rr - RW/2, a0, a1); ctx.stroke();
-    const hx = cx + Math.cos(a1)*(rr - RW/2), hy = cy + Math.sin(a1)*(rr - RW/2);
-    ctx.beginPath(); ctx.arc(hx, hy, 11, 0, Math.PI*2); ctx.fillStyle = css('--accent'); ctx.globalAlpha = .35; ctx.fill(); ctx.globalAlpha = 1;
+    const [, ro] = ringRadii(n - 1), t = (now % 1600) / 1600, rr = ro - RW/2 + 3;
+    const a0 = -Math.PI/2 - 0.2, a1 = a0 + 0.2 + easeOut(t) * step;
+    ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.globalAlpha = 1 - t * .5;
+    ctx.beginPath(); ctx.arc(cx, cy, rr, a0, a1); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx + Math.cos(a1)*rr, cy + Math.sin(a1)*rr, 13, 0, Math.PI*2); ctx.fillStyle = accent; ctx.globalAlpha = .3; ctx.fill(); ctx.globalAlpha = 1;
   }
   requestAnimationFrame(draw);
 }
 function drawLock(x, y, s){
   ctx.beginPath(); ctx.arc(x, y, s*1.45, 0, Math.PI*2); ctx.fillStyle = css('--card'); ctx.fill();
-  ctx.fillStyle = '#6b7080'; ctx.strokeStyle = '#6b7080'; ctx.lineWidth = Math.max(2, s*.28);
+  ctx.fillStyle = '#8a8ea0'; ctx.strokeStyle = '#8a8ea0'; ctx.lineWidth = Math.max(2, s*.28);
   ctx.beginPath(); ctx.arc(x, y - s*.35, s*.5, Math.PI, 0); ctx.stroke();
   ctx.fillRect(x - s*.75, y - s*.35, s*1.5, s*1.1);
 }
@@ -261,49 +342,57 @@ function hit(e){
 }
 function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1400); }
 cv.addEventListener('pointerdown', e => {
+  if (busy) return;
   const h = hit(e); if (h.r < 0) return;
   const unit = unitOf(h.r);
-  if (!unit) { shake = { r: h.r, t: performance.now() }; toast('Locked ring: it can\'t turn'); return; }
+  if (!unit) { shake = { r: h.r, t: performance.now() }; buzz(30); toast('Locked ring: it can\'t turn'); return; }
   cv.setPointerCapture(e.pointerId);
-  drag = { r: h.r, unit, a: h.a, delta: 0, moved: 0, id: e.pointerId };
+  settle = null;
+  drag = { r: h.r, unit, a: h.a, delta: 0, moved: 0, id: e.pointerId, lastK: 0 };
 });
 cv.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
   const a = hit(e).a; let d = a - drag.a;
   if (d > Math.PI) d -= Math.PI*2; if (d < -Math.PI) d += Math.PI*2;
   drag.delta += d; drag.moved += Math.abs(d); drag.a = a;
+  const k = Math.round(drag.delta / (Math.PI*2 / L.S));
+  if (k !== drag.lastK) { drag.lastK = k; sTick(); buzz(4); }   // a soft click each notch while dragging
 });
 function endDrag(e){
   if (!drag || (e && e.pointerId !== drag.id)) return;
   const step = Math.PI*2 / L.S;
-  let k = Math.round(drag.delta / step);
-  if (drag.moved < 0.08 && k === 0) k = 1;      // a plain tap turns the ring one step clockwise
+  let k = Math.round(drag.delta / step), from = drag.delta;
+  if (drag.moved < 0.08 && k === 0) { k = 1; from = 0; }       // a tap turns the ring one notch
   const r = drag.r; drag = null;
-  doTwist(r, k);
+  doTwist(r, k, from);
 }
 cv.addEventListener('pointerup', endDrag);
 cv.addEventListener('pointercancel', () => { drag = null; });
 
-document.getElementById('bUndo').onclick = () => { const u = undo.pop(); if (!u) return; rings = u.rings; offs = u.offs; twists = u.twists; anim = []; hud(); };
+document.getElementById('bUndo').onclick = () => { if (busy) return; const u = undo.pop(); if (!u) return; rings = u.rings; offs = u.offs; twists = u.twists; anim = []; parts = []; settle = null; hud(); };
 document.getElementById('bRestart').onclick = () => load(cur);
 document.getElementById('bReplay').onclick = () => { outMode = false; document.getElementById('win').classList.add('hidden'); load(cur); };
 document.getElementById('bNext').onclick = () => { document.getElementById('win').classList.add('hidden'); if (outMode) { outMode = false; document.getElementById('bUndo').click(); return; } if (cur < LEVELS.length) load(cur + 1); else openLevels(); };
 function openLevels(){
   const g = document.getElementById('grid'); g.innerHTML = '';
   LEVELS.forEach((_, i) => { const n = i + 1, b = document.createElement('button'); const s = best[n] || 0;
-    b.innerHTML = `${n}<small>${'★'.repeat(s) || '&nbsp;'}</small>`; b.onclick = () => { document.getElementById('levels').classList.add('hidden'); load(n); }; g.appendChild(b); });
+    if (n > TUT) b.className = 'ch';
+    b.innerHTML = `${n <= TUT ? 'L' + n : n - TUT}<small>${'★'.repeat(s) || '&nbsp;'}</small>`; b.onclick = () => { document.getElementById('levels').classList.add('hidden'); load(n); }; g.appendChild(b); });
   document.getElementById('levels').classList.remove('hidden');
 }
 document.getElementById('bLevels').onclick = openLevels;
 document.getElementById('bClose').onclick = () => document.getElementById('levels').classList.add('hidden');
+const bS = document.getElementById('bSound');
+const paintSound = () => { bS.textContent = soundOn ? '🔊' : '🔇'; };
+bS.onclick = () => { soundOn = !soundOn; store.set('rt_sound', soundOn); paintSound(); if (soundOn) sTick(); };
+paintSound();
 window.addEventListener('resize', () => layout());
 
-// test hooks for headless QA (read-only helpers + the same twist the finger does)
 window.RT = { get level(){ return cur; }, get twists(){ return twists; }, left, load, doTwist,
   geom(){ const b = cv.getBoundingClientRect(); return { x: b.left + cx, y: b.top + cy, R0, RW, n: rings.length, S: L.S }; },
-  offs: () => offs.slice(), count: LEVELS.length };
+  offs: () => offs.slice(), count: LEVELS.length, tut: TUT };
 
-load(Math.min(store.get('rt_cur', 1), LEVELS.length));
+load(Math.min(store.get('rt_cur2', 1), LEVELS.length));
 requestAnimationFrame(draw);
 </script>
 </body>
