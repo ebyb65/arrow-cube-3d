@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:360px;height:640px;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+body{background:radial-gradient(120% 70% at 50% 0%,#38bdf8 0%,#2563eb 45%,#1e1b4b 100%);color:#fff;text-align:center;position:relative}
+h1{margin:40px 18px 4px;font-size:31px;font-weight:900;letter-spacing:-.6px;line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.15)}
+p{margin:0 18px;font-size:16px;font-weight:600;opacity:.9}
+.floor{position:absolute;left:50%;bottom:10px;width:230px;height:26px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);filter:blur(4px)}
+/* phone: metal rim, black glass bezel, screen */
+.phone{position:absolute;left:50%;top:118px;transform:translateX(-50%);width:262px;border-radius:42px;padding:3px;
+  background:linear-gradient(135deg,#9aa3b2 0%,#3b4252 18%,#1c2029 50%,#4a5263 82%,#a7b0bf 100%);
+  box-shadow:0 30px 50px rgba(5,10,40,.55),0 6px 14px rgba(0,0,0,.35)}
+.glass{border-radius:39px;background:#05060a;padding:7px;position:relative}
+.screen{border-radius:32px;overflow:hidden;position:relative;background:{{TOP}};display:flex;flex-direction:column}
+.status{height:24px;background:{{TOP}};display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px;font-size:10.5px;font-weight:700;color:{{TC}};position:relative}
+.status .ic{display:flex;gap:5px;align-items:center}
+.cam{position:absolute;left:50%;top:6px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3650 0 18%,#07080c 40%);box-shadow:0 0 0 1.5px #000}
+.screen img{width:100%;display:block}
+.nav{height:16px;background:{{BOT}};display:flex;align-items:center;justify-content:center}
+.nav i{width:72px;height:3.5px;border-radius:2px;background:{{PILL}}}
+.gloss{position:absolute;inset:7px;border-radius:32px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 32%)}
+.btn{position:absolute;right:-5px;width:4px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#2a2f3a,#8d96a6)}
+</style></head><body>
+<h1>{{T}}</h1><p>{{S}}</p>
+<div class="floor"></div>
+<div class="phone">
+  <div class="btn" style="top:96px;height:46px"></div><div class="btn" style="top:160px;height:30px"></div>
+  <div class="glass"><div class="screen">
+    <div class="status"><span>9:41</span><div class="cam"></div><span class="ic">{{ICONS}}</span></div>
+    <img src="{{IMG}}">
+    <div class="nav"><i></i></div>
+  </div><div class="gloss"></div></div>
+</div>
+</body></html>
