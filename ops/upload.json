@@ -1,8 +1,9 @@
 {
   "package": "com.yebeegames.arrowcube3d",
-  "track": "alpha",
+  "track": "internal",
   "build_run_id": "46183158242",
   "artifact": "ArrowCube3D-Release-AAB",
   "name": "1.0.15 (16)",
-  "notes": "New: Send feedback button, Classic 2D mode, tip cards, clearer arrows in all themes, a brighter hint, and eraser and win fixes. Tell us what you think with Send feedback: what was fun, what was confusing, and anything that went wrong."
+  "notes": "Internal track now matches the production build 1.0.15.",
+  "version_code": 16
 }

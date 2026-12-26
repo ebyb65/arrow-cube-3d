@@ -29,11 +29,15 @@ def check(r, what):
 
 eid = check(s.post(f'{base}/{pkg}/edits', json={}), 'Open edit')['id']
 try:
-    with open(aab, 'rb') as f:
-        b = check(s.post(f'{up}/{pkg}/edits/{eid}/bundles?uploadType=media', data=f,
-                         headers={'Content-Type': 'application/octet-stream'}, timeout=600), 'Upload bundle')
-    vc = b['versionCode']
-    print('Uploaded versionCode', vc)
+    if cfg.get('version_code'):   # reuse a bundle Play already has (same code can't be uploaded twice)
+        vc = int(cfg['version_code'])
+        print('Reusing existing versionCode', vc)
+    else:
+        with open(aab, 'rb') as f:
+            b = check(s.post(f'{up}/{pkg}/edits/{eid}/bundles?uploadType=media', data=f,
+                             headers={'Content-Type': 'application/octet-stream'}, timeout=600), 'Upload bundle')
+        vc = b['versionCode']
+        print('Uploaded versionCode', vc)
     release = {'versionCodes': [str(vc)], 'status': 'completed', 'name': cfg.get('name', str(vc))}
     if notes:
         release['releaseNotes'] = [{'language': 'en-US', 'text': notes[:500]}]
@@ -42,7 +46,7 @@ try:
 except SystemExit:
     s.delete(f'{base}/{pkg}/edits/{eid}')
     raise
-msg = f'Uploaded {pkg} versionCode {vc} to track "{track}" and sent for review.'
+msg = f'Set {pkg} versionCode {vc} to track "{track}" and sent for review.'
 print(msg)
 with open(os.environ.get('GITHUB_STEP_SUMMARY', '/dev/null'), 'a') as f:
     f.write(f'## Google Play upload\n\n{msg}\n')
