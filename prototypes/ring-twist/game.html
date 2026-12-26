@@ -83,8 +83,8 @@ button.primary{background:var(--accent);color:#fff}
 const LEVELS = /*LEVELS*/[];
 const TUT = Math.max(0, LEVELS.findIndex(l => l.limit)); // levels before the first challenge = tutorial
 // soft but clearly different colours; each also has a shape for colour-blind players
-const COLS = ['#f0877f','#6fa8ef','#f4c45a','#5ec495','#ad93e0'];
-const SHAPES = ['circle','square','triangle','diamond','star'];
+const COLS = ['#f0877f','#6fa8ef','#f4c45a','#5ec495','#ad93e0','#3fc1c9','#f590c0','#b8906a'];
+const SHAPES = ['circle','square','triangle','diamond','star','hex','plus','ring'];
 const TIPS = {
   tut:  'Drag a ring to turn it. Line up one colour from the edge to the middle.',
   three:'Three rings. A line needs the same colour in every ring.',
@@ -235,6 +235,9 @@ function shapePath(kind, x, y, s){
   else if (kind === 'square') { const h = s*.85; ctx.roundRect ? ctx.roundRect(x-h, y-h, h*2, h*2, s*.3) : ctx.rect(x-h, y-h, h*2, h*2); }
   else if (kind === 'triangle') { ctx.moveTo(x, y - s*1.1); ctx.lineTo(x + s, y + s*.75); ctx.lineTo(x - s, y + s*.75); ctx.closePath(); }
   else if (kind === 'diamond') { ctx.moveTo(x, y - s*1.15); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s*1.15); ctx.lineTo(x - s, y); ctx.closePath(); }
+  else if (kind === 'hex') { for (let i = 0; i < 6; i++) { const a = Math.PI/6 + i*Math.PI/3; i ? ctx.lineTo(x+s*1.05*Math.cos(a), y+s*1.05*Math.sin(a)) : ctx.moveTo(x+s*1.05*Math.cos(a), y+s*1.05*Math.sin(a)); } ctx.closePath(); }
+  else if (kind === 'plus') { const t = s*.38, l = s*1.05; ctx.rect(x-l, y-t, l*2, t*2); ctx.rect(x-t, y-l, t*2, l*2); }
+  else if (kind === 'ring') { ctx.arc(x, y, s*1.05, 0, Math.PI*2); ctx.arc(x, y, s*.5, 0, Math.PI*2, true); }
   else { for (let i = 0; i < 10; i++) { const a = -Math.PI/2 + i*Math.PI/5, rr = i%2 ? s*.5 : s*1.15; i ? ctx.lineTo(x+rr*Math.cos(a), y+rr*Math.sin(a)) : ctx.moveTo(x+rr*Math.cos(a), y+rr*Math.sin(a)); } ctx.closePath(); }
 }
 const easeOut = k => 1 - Math.pow(1 - k, 3);

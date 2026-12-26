@@ -6,6 +6,8 @@ lv_all = json.load(open(os.path.join(here, 'levels.json')))
 ORDER = [1, 4, 7, 9, 11] + list(range(16, 31))
 lv = [dict(lv_all[i - 1], n=k + 1) for k, i in enumerate(ORDER)]
 slim = [{k: l[k] for k in ('n', 'S', 'rings', 'locked', 'links', 'par', 'tip', 'limit') if k in l} for l in lv]
+ncol = open(os.path.join(here, 'game.html')).read().split('const COLS = [')[1].split(']')[0].count('#')
+assert max(c for l in lv for r in l['rings'] for c in r) < ncol, 'a level uses more colours than the game defines'
 html = open(os.path.join(here, 'game.html')).read().replace('/*LEVELS*/[]', json.dumps(slim, separators=(',', ':')))
 open(os.path.join(here, 'index.html'), 'w').write(html)
 print('index.html', len(html), 'bytes,', len(slim), 'levels')
