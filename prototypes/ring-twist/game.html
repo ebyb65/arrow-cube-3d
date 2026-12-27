@@ -91,6 +91,7 @@ const TIPS = {
   lock: 'The grey ring is locked. Line the others up with it.',
   link: 'Purple-tinted rings are linked: they turn together.',
   four: 'Four rings. Clear every tile.',
+  ten:  'Ten lines now: same rules, more choices.',
   limit:'Now the real puzzle: few twists. Make one twist clear two lines at once.'
 };
 const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v==null? d : JSON.parse(v);}catch(e){return d;} },
